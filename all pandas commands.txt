@@ -1,0 +1,245 @@
+multi_index = pd.MultiIndex.from_tuples(list(zip(outer_index, inner_index)), names=['Group', 'Letter'])  # Create a MultiIndex
+sorted_df = df.sort_values(by='Salary', ascending=False)  # Sort the DataFrame by the 'Salary' column in descending order
+df.columns = pd.MultiIndex.from_tuples(df.columns)     # Set MultiIndex for columns
+columns = pd.MultiIndex.from_product([cities, metrics], names=['City', 'Metric'])
+multi_index = pd.MultiIndex.from_product([level2, level3], names=['Metric', 'Time'])
+first_three = series[:3]                # Get the first three elements
+
+custom_series = pd.Series(my_list, index=['a', 'b', 'c', 'd'])  #  You can specify a custom index when creating the Series using the `index` parameter:
+----------------------------
+ Use a Pandas Series when working with structured data, analytics, or large datasets.
+ Use a Python list for simpler or general-purpose tasks.
+-------------------------------------------
+value = series.get('c')           # Retrieve the value for index 'c' using .get()
+---------------------------
+values_for_a = series.loc['a']                # Access all elements with index 'a'
+----------------------------------
+print(series.index)                                   # Print only the index labels
+------------------------------------
+print(list(series.index))                           #   Convert the index to a list and print
+---------------------------------------
+value = series.iloc[1]    # Access element by position (0-based index, position 1)
+----------------------------
+subset = series[['a', 'c']]          # Access multiple elements by index labels
+--------------------------------
+subset_by_position = series.iloc[[0, 2]]    # Accessing by numeric index (position 0 and 2)
+subset = series.iloc[0:2]        # Access multiple elements by position
+----------------------------------------
+last_value = series.iloc[-1]                # Access the last element
+
+subset_negative = series.iloc[-3:]    # Slicing with negative indices to access the last three elements
+-------------------------------------------------
+multiplied_series = series * 2          # Multiply each element by 2
+--------------------------------------------------------
+result = series ** 2         # Apply exponentiation (ex: raise each element to the power of 2)
+--------------------------------------------------------
+result_pow = series.pow(2)   # Example using `pow()` function: Apply exponentiation using pow() function
+---------------------------------------------------------------
+custom_index_series = pd.Series(data_dict, index=['x', 'y', 'z', 'w'])  # Create a Series from the dictionary with a custom index
+-----------------------------------------
+is_null = series.isnull()                         # Check for null values
+------------------------------------------------------
+is_not_null = series.notnull()                  # Example of `notnull()`:  Check for non-null values
+----------------------------------------
+num_nulls = series.isnull().sum()                     # Count the number of null values
+-------------------------------------------------
+filtered_series = series[series.notnull()]           # Filter out the null values
+-------------------------------
+replaced_series = series.fillna(0)       # Replace all null values with 0
+-------------------------------------------
+series.fillna(0, inplace=True)   # Replace null values with 0 in place
+-----------------------------------------------------
+has_null = series.isnull().any()    # Check if there are any null values
+---------------------------------------
+forward_filled_series = series.fillna(method='ffill')     # Forward fill (fill nulls with the previous valid value)
+-----------------------------------------
+backward_filled_series = series.fillna(method='bfill')    # Backward fill (fill nulls with the next valid value)
+-------------------------------------------------------------------
+filled_series = series.fillna({1: 100, 3: 200})   #  Fill Nulls with Different Values for Specific Indexes.
+-----------------------------------------------------------
+mean_filled_series = series.fillna(mean_value)  #  Fill with the Mean of the Series
+--------------------------------------
+data_filled = data1.fillna(data2)          # Fill null values in data1 with corresponding values from data2
+--------------------------------------------------
+replaced_data = data.replace(None, 0)       # Replace None with 0
+-------------------------------------------------------
+replaced_data = data.replace(1, 100)  # Replace 1 with 100
+-------------------------------------------------------------
+replace_multiple_result = data.replace({1: 100, 2: 200})  # Replaces 1 with 100 and 2 with 200(replace multiple values)
+------------------------------------------------------------------
+data_dropped = data.dropna()            # Drop NaN values from the Series
+-----------------------------------------------------------
+data_dropped = data.dropna()            # Drop NaN values from the DataFrame.
+data_dropped_rows = data.dropna(axis=0)     # Drop rows with any NaN values
+----------------------------------------------------------------------
+data_dropped_columns = data.dropna(axis=1)  # Drop columns with any NaN values
+------------------------------------------------------
+data_dropped_all = data.dropna(axis=1, how='all')  # Drop columns where all values are NaN
+data_dropped_any = data.dropna(axis=1, how='any'
+----------------------------------------------------------------------
+data_dropped_subset = data.dropna(subset=['A'])  # Drop rows where column 'A' has NaN values
+filtered_data = data[data['B'] > 2].dropna(subset=['A'])  # Drop rows where 'A' is NaN, but only after selecting rows where 'B' > 2
+---------------------------------------------------
+correlation = data.corr(data2)       # Correlation
+----------------------------------------------------------
+2. Individual Statistical Methods:
+You can also use individual methods for specific statistics:
+
+mean = data.mean()                    #- Mean: print("Mean:", mean)
+
+median = data.median()                #- Median: print("Median:", median)
+
+std_dev = data.std()                  #- Standard Deviation: print("Standard Deviation:", std_dev)
+
+variance = data.var()                 #- Variance: print("Variance:", variance)
+
+min_value = data.min()                #- Minimum and Maximum: max_value = data.max() print("Min:", min_value, "Max:", max_value)
+
+total_sum = data.sum()                #- Sum: print("Sum:", total_sum)
+
+count_non_null = data.count()         #- Count of non-null values: print("Count (non-null):", count_non_null)
+
+#- Percentiles: You can calculate specific percentiles using .quantile():
+q25 = data.quantile(0.25) q50 = data.quantile(0.50) q75 = data.quantile(0.75)
+
+print("25th Percentile:", q25) print("50th Percentile (Median):", q50) print("75th Percentile:", q75)
+----------------------------------------------------------------------
+import sys   # check version in python.
+print(sys.version)
+-----------------------------------------
+df['City'] = np.nan                   # Add a new column 'City' with NaN values
+----------------------------------------------------
+df['City'] = 'Unknown'                                           # Add a new column 'City' with a constant value for all rows
+----------------------------------
+df['City'] = ['New York', 'Los Angeles', 'Chicago']      # Add a new column 'City' with 3 values (matching the number of rows with Correct Length)
+---------------------------------------------
+df['City'] = 'Unknown'                  # Add a new column 'City' with the same constant value for all rows (Single Constant Value)
+-------------------------------------------------------
+df['City'] = ['New York', 'Los Angeles', np.nan]   # Add a new column 'City' with fewer values and fill the remaining with NaN
+------------------------------------
+df['Age Group'] = ['Adult' if age >= 18 else 'Minor' for age in df['Age']]   # Add a new column 'Age Group' based on the 'Age' column
+------------------------------------------------
+df['Salary Category'] = df['Salary'].apply(classify_salary)    # Add a new column 'Salary Category' by applying the function to the 'Salary' column
+------------------------------------------------------
+df.insert(0, 'City', ['New York', 'Los Angeles', 'Chicago'])         # Insert a new column 'City' at the first position (index 0)
+-----------------------------------------------------------------------
+df.insert(1, 'Salary', [50000, 60000, 45000])                   # Insert a new column 'Salary' at position 1 (second column)
+-----------------------------------------------------------------------------
+df.insert(2, 'City', np.nan)                             # Insert a new column 'City' with NaN values at position 2
+---------------------------------------------
+df.insert(1, 'Salary', [50000, 60000, 45000])                   # Insert a new column 'Salary' at position 1 (second column)
+----------------------------------------------------
+age_column = df['Age']                                   # Select the 'Age' column
+---------------------------------------------------------------
+age_column = df.Age                                               # Select the 'Age' column using dot notation
+------------------------------------------------------------------------------------------------------
+age_column_df = df[['Age']]                                   # Select the 'Age' column as a DataFrame
+-----------------------------------------------------------------------------------
+Example 1: Invalid Column Name (with spaces)
+df = pd.DataFrame({'First Name': ['Alice', 'Bob'], 'Age': [24, 27]})    # Sample DataFrame with a column name containing a space
+print(df.First Name)  # Invalid   
+------------------------------------------------------------------------
+Example 2: Column Name Conflicting with a DataFrame Method
+df = pd.DataFrame({'shape': [1, 2]})                                # This will raise an error, because 'shape' is an attribute of DataFrame
+print(df.shape)                                                    # This refers to the DataFrame's shape, not the 'shape' column
+
+--------------------------
+columns does not exists: 
+try:
+    print(df.Salary)          #  Using Dot Notation (`df.column_name`):  **Pandas** will raise an `AttributeError`.
+except AttributeError as e:
+    print(f"AttributeError: {e}")
+-----------------------------
+try:
+    print(df['Salary'])    # Using Bracket Notation (`df['column_name']`)  # If the column does not exist, Pandas will raise a `KeyError`.
+except KeyError as e:
+    print(f"KeyError: {e}")
+--------------------------------------------------------------
+column_data = df.get('Salary', 'Column not found')                     # Safely try to access a non-existent column using get()
+-------------------------------------------------------
+if 'Salary' in df.columns:                 # Check if column exists before accessing
+    print(df['Salary'])
+else:
+    print('Column not found')
+--------------------------------------------------------------------
+df = df.rename(columns={'Age': 'Years'})                                         # Rename the 'Age' column to 'Years'
+---------------------------------------------------------
+df.rename(columns={'Age': 'Years'}, inplace=True)                         # Rename the 'Age' column to 'Years' in place
+------------------------------------------------------------
+df.rename(columns={'Name': 'Full Name', 'Age': 'Years'}, inplace=True)    # Rename multiple columns
+-------------------------------------------
+df['Age'] = df['Age'].rename('Years')                            # Select the 'Age' column and rename it
+------------------------------------------------------
+selected_columns = df[['Name', 'Age']]                                                              # Select multiple columns
+------------------------------------------------------------
+selected_columns = df.loc[:, ['Name', 'Age']]                                                   # Select multiple columns using loc
+---------------------------------------
+selected_columns = df.iloc[:, [0, 1]]                                # Select the first and second columns (by index)
+--------------------------------------------------------------------
+selected_columns = df.loc[:, 'Name':'Age']                     # Select columns from 'Name' to 'Age'
+------------------------------------------------
+selected_columns = df.iloc[:, 0:2]    # Select the first two columns (positions 0 to 1)
+--------------------------------------------------------
+selected_columns = df.iloc[:, :]       # Selects all rows and columns
+-----------------------------------
+column_order = ['Age', 'Name']                                                     # Define the desired order of columns
+selected_columns = df[column_order]                                               # Select columns in the specified order
+----------------------------------------------------------------------
+selected_columns = df.loc[:, column_order]                                   # Use .loc[] to select columns in the specified order
+-------------------------------------------------
+valid_columns = [col for col in column_order if col in df.columns]    # Check if all specified columns exist in the DataFrame
+---------------------------------------------------------------
+row = df.loc['b']                                                # Access row with index 'b' 
+------------------------------------
+row = df.iloc[1]  # Access the second row (position 1)
+---------------------------------------------
+row_df = df.loc[['b']]  #  Access a single row as a DataFrame Using double brackets to keep the result as DataFrame
+-----------------------------------------
+row_df = df.iloc[[1]]  # Using double brackets to keep the result as DataFrame to Access a single row as a DataFrame
+---------------------------------------------------
+rows = df.iloc[1:3]                                                            # This selects rows at positions 1 and 2(3 is exclusive)
+--------------------------------------
+rows = df.iloc[0:3]     # Accessing the first three rows (positions 0, 1, 2) Accessing Rows 0 to 2 (Inclusive of 0, Exclusive of 3)
+------------------------------------------------
+rows = df.iloc[0:4:2]                    # Start at position 0, go up to position 4 (exclusive), with a step size of 2
+--------------------------------------
+rows = df.iloc[[0, 2]]   # Accessing rows at positions 0 and 2  /  Accessing Non-consecutive Rows (Positions 0 and 2)
+------------------------------------------------------
+row = df.iloc['b']                                        # This will raise an error / # Accessing rows by custom index labels (incorrect usage)
+--------------------------------------------------------------
+row = df.loc['b']                                        # Accessing row by custom index label 'b' 
+-----------------------------------
+rows = df.loc[['a', 'c']]                                        # Accessing rows with index labels 'a' and 'c'
+------------------------------------------------
+rows = df.loc['a':'b']    # Accessing rows from 'a' to 'b' (inclusive)
+-------------------------------------------------
+rows = df.loc[df['Age'] > 25]                              # Accessing rows where 'Age' is greater than 25
+------------------------------------------------------
+name_b = df.loc['b', 'Name']                         # Access 'Name' column for row 'b'(a,b,c are indexes)
+-----------------------------------------
+name_1 = df.iloc[1, 0]                         # Access 'Name' column for row at position 1
+------------------------------------------------------
+filtered_df = df[df['Age'] > 25]                  # Filter rows where Age is greater than 25
+---------------------------------------
+filtered_df = df[(df['Age'] > 25) & (df['City'] == 'New York')]    # Filter rows where Age is greater than 25 and City is 'New York'
+--------------------------------------------------------
+filtered_df = df[(df['Age'] > 25) | (df['City'] == 'Chicago')]   # Filter rows where Age is greater than 25 or City is 'Chicago'
+-----------------------------------------
+filtered_df = df[~(df['City'] == 'New York')]        # Filter rows where City is NOT 'New York'
+----------------------------------------------------------
+filtered_df = df.query('Age > 25 and City == "New York"')       # Filter rows using query method
+----------------------------------
+filtered_df = df[df['Name'] == 'Bob']        # Filter rows where Name is 'Bob'
+----------------------------------------------
+filtered_df = df[df['Age'] < 25]          # Filter rows where Age is less than 25
+--------------------------------------------------
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,87 @@
+# import libraries
+import pandas as pd
+import numpy as np
+
+# Load dataset
+data = pd.read_csv('/covid_19_india.csv')
+
+# Inspect data
+print(data.head())
+
+#Handle missing values
+data.fillna(0, inplace=True)
+
+# Convert date column to datetime format
+data['Date'] = pd.to_datetime(data['Date'])
+
+# Feature engineering : calculate active cases
+data['Active'] = data['Confirmed'] - data['Cured'] - data['Deaths']
+
+--------------------------------------------
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset  (replace your_file.xlsx with the actual file name)
+data = pd.read_csv('/covid_19_india.csv')
+
+# Ensure Date column is in datetime format
+data['Date'] = pd.to_datetime(data['Date'])
+
+# plot confirmed cases over time
+plt.figure(figsize=(12, 6))
+sns.lineplot(x='Date', y='Confirmed', data=data)
+plt.title('Confirmed Cases Over Time')
+plt.xlabel('Date')
+plt.ylabel('Confirmed Cases')
+plt.show()
+
+# select only numeric columns for correlation
+numeric_columns = data.select_dtypes(include=['float64','int64'])
+
+# calculate correlation matrix
+correlation = numeric_columns.corr()
+
+# plot correlation heatmap
+plt.figure(figsize=(10, 8))
+sns.heatmap(correlation, annot=True, cmap='coolwarm', fmt = '.2f')
+plt.title('Correlation Matrix')
+plt.show()
+
+------------------------
+data['Active'] = data['Confirmed'] - data['Cured'] - data['Deaths']
+--------------------------
+for lag in range(1,8):
+  data[f'Lag_{lag}'] = data['Active'].shift(lag)
+-----------------------------------------------
+data.dropna(inplace=True)
+---------------------------------------
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+plt.figure(figsize=(12, 6))
+sns.lineplot(x='Date', y='Confirmed', data=data,label = 'Confirmed')
+plt.title('Covid-19 Confirmed Cases Over Time')
+plt.show()
+------------------------------
+# Ensure only numeric columns are selected for correlation
+numerical_data = data.select_dtypes(include=['number'])
+
+# Calculate correlation matrix
+correlation = numerical_data.corr()
+
+# Plot heatmap with enhanced display
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+
+plt.figure(figsize=(12, 8))
+sns.heatmap(correlation, annot=True, cmap='coolwarm',linewidths=5, fmt='.2f',char_kws={'shrink': o.6})
+plt.title('Correlation Heatmap')
+plt.show()
+plt.figure(figsize=(10, 8))
+sns
+-----------------------------------------
+
+
